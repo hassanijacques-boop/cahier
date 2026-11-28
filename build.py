@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Construit le site Le Cahier."""
-import json, sys
+import json, sys, collections
 sys.path.insert(0, '/workspace/cahier')
-import fiches_ce, fiches_cm
+import fiches_cp, fiches_ce, fiches_cm, fiches_sciences
 
-F = fiches_ce.F1 + fiches_cm.F2
+F = fiches_cp.F4 + fiches_ce.F1 + fiches_cm.F2 + fiches_sciences.F3
+# ids uniques
+ordre = collections.Counter()
+for x in F:
+    k = x["niveau"].lower()
+    ordre[k] += 1
+    x["id"] = "%s-%s-%d" % (k, x["matiere"][:2].lower(), ordre[k])
 ids = [x["id"] for x in F]
-assert len(ids) == len(set(ids)), "ids en double"
+assert len(ids) == len(set(ids)), "ids doubles"
 for x in F:
     assert x["memo"] and x["exos"] and x["corrige"], x["id"]
 
@@ -14,9 +19,8 @@ tpl = open('/workspace/cahier/template.html', encoding='utf-8').read()
 html = tpl.replace("__FICHES__", json.dumps(F, ensure_ascii=False, separators=(",", ":")))
 open('/workspace/cahier/index.html', 'w', encoding='utf-8').write(html)
 
-import collections
 print("fiches:", len(F))
 print("par niveau:", dict(sorted(collections.Counter(x["niveau"] for x in F).items())))
 print("par matière:", dict(collections.Counter(x["matiere"] for x in F)))
-print("exercices total:", sum(len(x["exos"]) for x in F))
+print("exercices:", sum(len(x["exos"]) for x in F))
 print("taille:", len(html))
