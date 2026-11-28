@@ -63,6 +63,9 @@ a{color:inherit}
 /* fiche */
 .ftitre{font-size:21px;font-weight:800;margin-top:14px}
 .fmeta{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.texte{background:#F8F6EE;border:2.5px solid var(--ink);border-radius:12px;padding:13px 14px;margin:14px 0 16px;font-size:14px;line-height:1.65}
+.texte b{display:block;font-size:10px;letter-spacing:.12em;margin-bottom:6px}
+.voc{background:#fff;border-left:4px solid var(--hi);padding:8px 11px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:12.5px}
 .memo{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:12px 13px;margin:14px 0 16px}
 .memo b{display:block;font-size:10px;letter-spacing:.12em;margin-bottom:5px}
 .memo li{font-size:13px;margin-bottom:3px}
@@ -145,6 +148,7 @@ a{color:inherit}
     </div>
     <div class="ftitre" id="fTitre"></div>
     <div class="fmeta" id="fMeta"></div>
+    <div class="texte" id="fTexte" style="display:none"></div>
     <div class="memo" id="fMemo"></div>
     <div id="fExos"></div>
     <div id="fDefi"></div>
@@ -175,7 +179,7 @@ a{color:inherit}
 <script>
 const FICHES = __FICHES__;
 const MATCOL = {"Français":"--fr","Maths":"--ma","Sciences":"--sc","Histoire":"--hi","Géographie":"--ge",
-  "EMC":"--em","Arts":"--ar","Étude de la langue":"--fr"};
+  "EMC":"--em","Arts":"--ar","Étude de la langue":"--fr","Problèmes":"--ma","Compréhension":"--hi"};
 const NIV = [["CP","🐣"],["CE1","🐥"],["CE2","🦊"],["CM1","🦅"],["CM2","🦁"]];
 const KEY = "cahier_v1";
 
@@ -250,6 +254,10 @@ function openFiche(id){
   $("#fTitre").textContent = f.titre;
   $("#fMeta").textContent = f.niveau + " · " + f.domaine;
   $("#fMeta").style.color = couleur(f.matiere);
+  if(f.texte){
+    const t=$("#fTexte"); t.style.display="block";
+    t.innerHTML='<b>TEXTE</b>'+(f.vocab?'<div class="voc"><b style="letter-spacing:0;font-size:11px;color:#92400E;margin-bottom:3px">MOTS À CONNAÎTRE</b>'+f.vocab+'</div>':'')+f.texte;
+  } else { $("#fTexte").style.display="none"; $("#fTexte").innerHTML=""; }
   $("#fMemo").innerHTML = '<b>À RETENIR</b><ul>' + f.memo.map(x => '<li>'+x+'</li>').join("") + '</ul>';
   const ex = $("#fExos"); ex.innerHTML = "";
   f.exos.forEach((e, i) => {
