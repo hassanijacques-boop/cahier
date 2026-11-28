@@ -4,11 +4,13 @@ import json, sys, html, collections
 sys.path.insert(0, '/workspace/cahier')
 import fiches_cp, fiches_ce, fiches_cm, fiches_sciences, fiches_plus1, fiches_plus2
 import fiches_plus3, fiches_problemes, fiches_comprehension, fiches_problemes2
-import fiches_comprehension2, fiches_cp2, fiches_finales
+import fiches_comprehension2, fiches_cp2
+import eval_p1, eval_p2, eval_p3, eval_p4, eval_p5, fiches_finales
 
 F = (fiches_cp.F4 + fiches_cp2.FC + fiches_finales.FD + fiches_ce.F1 + fiches_cm.F2 + fiches_sciences.F3
      + fiches_plus1.F5 + fiches_plus2.F6 + fiches_plus3.F7 + fiches_problemes.F8
-     + fiches_comprehension.F9 + fiches_problemes2.FA + fiches_comprehension2.FB)
+     + fiches_comprehension.F9 + fiches_problemes2.FA + fiches_comprehension2.FB
+     + eval_p1.E1 + eval_p2.E2 + eval_p3.E3 + eval_p4.E4 + eval_p5.E5)
 
 NIV = ["CP", "CE1", "CE2", "CM1", "CM2"]
 out = []
@@ -39,7 +41,7 @@ for niv in NIV:
         continue
     out.append(f"<h2>{niv} — {len(fiches)} fiches</h2>")
     for mat in ["Français", "Maths", "Problèmes", "Compréhension", "Sciences", "Histoire",
-                "Géographie", "EMC", "Questionner le monde", "Découverte du monde"]:
+                "Géographie", "EMC", "Questionner le monde", "Découverte du monde", "Évaluation"]:
         sub = [x for x in fiches if x["matiere"] == mat]
         if not sub:
             continue
