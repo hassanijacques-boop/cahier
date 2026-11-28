@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Cahier — fiches d'exercices, CE1 au CM2</title>
+<meta name="description" content="Fiches d'exercices à faire sur le cahier de brouillon, CE1 au CM2. Toutes les matières, cases à cocher, auto-évaluation, corrigés séparés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFDF6; --ink:#1B2440; --ink2:#5A6274; --line:#E7E2D4;
+  --fr:#E0533D; --ma:#23618F; --sc:#22A06B; --hi:#B45309; --ge:#0891B2; --em:#8B5CF6; --ar:#D97706; --mu:#0E7490;
+  --ok:#15803D; --revoir:#D97706; --refaire:#B91C1C;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.5;padding-bottom:30px}
+h1,h2,h3,.display{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+
+.top{background:var(--ink);color:#fff;padding:14px 0 16px;border-bottom:3px solid var(--ink)}
+.top h1{font-size:23px;font-weight:800;display:flex;align-items:center;gap:9px}
+.top .sub{font-size:12px;opacity:.75;margin-top:3px;font-weight:600}
+
+.view{display:none}
+.view.on{display:block}
+
+/* accueil */
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.lv{background:#fff;border:3px solid var(--ink);border-radius:15px;padding:14px;box-shadow:4px 4px 0 var(--ink);
+  cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:transform .12s}
+.lv:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.lv .em{font-size:26px}
+.lv .n{font-family:'Bricolage Grotesque';font-size:22px;font-weight:800;margin-top:2px}
+.lv .d{font-size:11px;color:var(--ink2);font-weight:600;margin-top:2px}
+.bar{height:7px;background:var(--line);border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.lv .p{font-size:10.5px;font-weight:800;color:var(--ink2);margin-top:4px}
+
+/* liste fiches */
+.headline{display:flex;align-items:center;gap:10px;margin:16px 0 10px}
+.back{background:var(--ink);color:#fff;border:none;border-radius:99px;padding:8px 14px;font-weight:800;font-size:12.5px;
+  cursor:pointer;font-family:inherit}
+.headline h2{font-size:19px;font-weight:800}
+.mats{margin-top:6px}
+.matbloc{margin-bottom:18px}
+.mathead{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque';font-weight:800;font-size:15px;margin-bottom:7px}
+.mathead .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink)}
+.mathead .cnt{margin-left:auto;font-size:11px;color:var(--ink2);font-family:Inter;font-weight:800}
+.frow{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--ink);border-radius:11px;
+  padding:10px 11px;margin-bottom:7px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:inherit}
+.frow:active{transform:translateY(1px)}
+.frow .t{font-weight:700;font-size:13.5px;flex:1}
+.frow .tag{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:99px;border:1.5px solid;white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:var(--ok);background:#F0FDF4}
+.tag.revoir{color:var(--revoir);border-color:var(--revoir);background:#FFFBEB}
+.tag.refaire{color:var(--refaire);border-color:var(--refaire);background:#FEF2F2}
+.tag.todo{color:var(--ink2);border-color:var(--line);background:#fff}
+
+/* fiche */
+.ftitre{font-size:21px;font-weight:800;margin-top:14px}
+.fmeta{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.memo{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:12px 13px;margin:14px 0 16px}
+.memo b{display:block;font-size:10px;letter-spacing:.12em;margin-bottom:5px}
+.memo li{font-size:13px;margin-bottom:3px}
+.memo ul{margin:0;padding-left:17px}
+.exo{margin-bottom:15px}
+.exo .lab{font-weight:800;font-size:14px;display:flex;gap:7px}
+.exo .lab .n{color:var(--ink2)}
+.exo .cons{font-size:13.5px;margin:2px 0 5px 22px;color:#2A3348}
+.exo .items{margin-left:22px;font-size:13.5px;color:var(--ink2);white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.defi{background:#FFF7E6;border:2.5px dashed var(--ar);border-radius:12px;padding:11px 13px;margin:16px 0}
+.defi b{font-size:10px;letter-spacing:.12em;color:#92400E;display:block;margin-bottom:3px}
+.defi p{margin:0;font-size:13px}
+
+.fait{margin-top:20px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:14px}
+.fait .row{display:flex;align-items:center;gap:11px;cursor:pointer;user-select:none}
+.fait .box{width:26px;height:26px;border:2.5px solid var(--ink);border-radius:7px;display:grid;place-items:center;
+  font-size:15px;font-weight:800;background:#fff;flex:0 0 auto}
+.fait .box.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.fait .row span{font-weight:800;font-size:14px}
+.eval{margin-top:14px;display:none}
+.eval.on{display:block}
+.eval .q{font-size:12px;font-weight:800;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.eb{border:2px solid;border-radius:10px;padding:9px 4px;font-weight:800;font-size:11.5px;background:#fff;cursor:pointer;font-family:inherit}
+.eb[data-e="ok"]{border-color:var(--ok);color:var(--ok)}
+.eb[data-e="revoir"]{border-color:var(--revoir);color:var(--revoir)}
+.eb[data-e="refaire"]{border-color:var(--refaire);color:var(--refaire)}
+.eb.sel[data-e="ok"]{background:var(--ok);color:#fff}
+.eb.sel[data-e="revoir"]{background:var(--revoir);color:#fff}
+.eb.sel[data-e="refaire"]{background:var(--refaire);color:#fff}
+
+.corr{display:none;margin-top:16px;background:#F4F7FF;border:2.5px solid var(--ma);border-radius:12px;padding:13px}
+.corr.on{display:block}
+.corr b{font-size:10px;letter-spacing:.12em;color:var(--ma);display:block;margin-bottom:6px}
+.corr li{font-size:12.5px;margin-bottom:4px;line-height:1.45}
+.corr ul{margin:0;padding-left:17px}
+.btnline{display:grid;gap:8px;margin-top:14px}
+.big{width:100%;border:3px solid var(--ink);background:#fff;border-radius:12px;padding:13px;font-weight:800;font-size:13.5px;
+  cursor:pointer;font-family:inherit;box-shadow:3px 3px 0 var(--ink)}
+.big:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.foot{margin-top:26px;text-align:center;font-size:10.5px;color:var(--ink2);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <h1>📓 Le Cahier</h1>
+    <div class="sub">Des fiches d'exercices à faire sur ton cahier de brouillon</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ACCUEIL -->
+  <section class="view on" id="v-home">
+    <p style="font-size:13.5px;color:var(--ink2);margin:16px 0 0">
+      Choisis ton niveau. Chaque fiche tient sur une page : tu lis la consigne, tu recopies les exercices
+      sur ton cahier, puis tu coches et tu dis si tu as réussi.
+    </p>
+    <div class="levels" id="levels"></div>
+    <div class="foot">Les fiches ne s'impriment pas : tout se lit à l'écran, tout s'écrit sur le cahier.</div>
+  </section>
+
+  <!-- LISTE -->
+  <section class="view" id="v-list">
+    <div class="headline">
+      <button class="back" id="backHome">← Niveaux</button>
+      <h2 id="listTitle">CE1</h2>
+    </div>
+    <div id="listProg" style="font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:10px"></div>
+    <div class="mats" id="mats"></div>
+  </section>
+
+  <!-- FICHE -->
+  <section class="view" id="v-fiche">
+    <div class="headline">
+      <button class="back" id="backList">← Fiches</button>
+      <h2 id="fMat" style="font-size:13px"></h2>
+    </div>
+    <div class="ftitre" id="fTitre"></div>
+    <div class="fmeta" id="fMeta"></div>
+    <div class="memo" id="fMemo"></div>
+    <div id="fExos"></div>
+    <div id="fDefi"></div>
+    <div class="fait">
+      <div class="row" id="faitRow">
+        <div class="box" id="faitBox">✓</div>
+        <span>J'ai fait cette fiche</span>
+      </div>
+      <div class="eval" id="evalBox">
+        <div class="q">Et alors, ça a donné quoi ?</div>
+        <div class="btns">
+          <button class="eb" data-e="ok">Réussi</button>
+          <button class="eb" data-e="revoir">À revoir</button>
+          <button class="eb" data-e="refaire">À refaire</button>
+        </div>
+      </div>
+    </div>
+    <div class="corr" id="fCorr"></div>
+    <div class="btnline">
+      <button class="big" id="btnCorr">Voir le corrigé</button>
+      <button class="big" id="btnNext">Fiche suivante →</button>
+    </div>
+    <div class="foot">École La Rose · fais les exercices sur ton cahier, pas sur l'écran.</div>
+  </section>
+
+</main>
+
+<script>
+const FICHES = __FICHES__;
+const MATCOL = {"Français":"--fr","Maths":"--ma","Sciences":"--sc","Histoire":"--hi","Géographie":"--ge",
+  "EMC":"--em","Arts":"--ar","Étude de la langue":"--fr"};
+const NIV = [["CE1","🐥"],["CE2","🦊"],["CM1","🦅"],["CM2","🦁"]];
+const KEY = "cahier_v1";
+
+const $ = s => document.querySelector(s);
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
+const etat = id => (st[id] || {});
+const couleur = m => "var(" + (MATCOL[m] || "--ink") + ")";
+
+function show(id){ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id===id)); window.scrollTo({top:0,behavior:"instant"}); }
+
+/* ---------- accueil ---------- */
+function renderHome(){
+  const box = $("#levels"); box.innerHTML = "";
+  NIV.forEach(([n,em]) => {
+    const fs = FICHES.filter(f => f.niveau === n);
+    const done = fs.filter(f => etat(f.id).fait).length;
+    const ok = fs.filter(f => etat(f.id).eval === "ok").length;
+    const pct = fs.length ? Math.round(100*done/fs.length) : 0;
+    const b = document.createElement("button");
+    b.className = "lv";
+    b.innerHTML = '<div class="em">'+em+'</div><div class="n">'+n+'</div>'+
+      '<div class="d">'+fs.length+' fiches · '+ok+' réussies</div>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="p">'+done+' / '+fs.length+' faites</div>';
+    b.onclick = () => openLevel(n);
+    box.appendChild(b);
+  });
+}
+
+/* ---------- liste d'un niveau ---------- */
+let curNiv = "CE1";
+function openLevel(n){
+  curNiv = n; $("#listTitle").textContent = n;
+  const fs = FICHES.filter(f => f.niveau === n);
+  const done = fs.filter(f => etat(f.id).fait).length;
+  const ok = fs.filter(f => etat(f.id).eval === "ok").length;
+  $("#listProg").textContent = done + " / " + fs.length + " fiches faites · " + ok + " réussies";
+  const mats = [...new Set(fs.map(f => f.matiere))];
+  const box = $("#mats"); box.innerHTML = "";
+  mats.forEach(m => {
+    const list = fs.filter(f => f.matiere === m);
+    const d = document.createElement("div"); d.className = "matbloc";
+    const okM = list.filter(f => etat(f.id).eval === "ok").length;
+    d.innerHTML = '<div class="mathead"><span class="dot" style="background:'+couleur(m)+'"></span>'+
+      m+'<span class="cnt">'+okM+'/'+list.length+'</span></div>';
+    list.forEach(f => {
+      const e = etat(f.id);
+      const tag = e.eval === "ok" ? '<span class="tag ok">réussi</span>'
+        : e.eval === "revoir" ? '<span class="tag revoir">à revoir</span>'
+        : e.eval === "refaire" ? '<span class="tag refaire">à refaire</span>'
+        : e.fait ? '<span class="tag todo">faite</span>'
+        : '<span class="tag todo">à faire</span>';
+      const b = document.createElement("button");
+      b.className = "frow";
+      b.innerHTML = '<span class="t">'+f.titre+'</span>'+tag;
+      b.onclick = () => openFiche(f.id);
+      d.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+  show("v-list");
+}
+
+/* ---------- fiche ---------- */
+let curFiche = null;
+function openFiche(id){
+  const f = FICHES.find(x => x.id === id); if(!f) return;
+  curFiche = f;
+  $("#fMat").textContent = f.matiere;
+  $("#fTitre").textContent = f.titre;
+  $("#fMeta").textContent = f.niveau + " · " + f.domaine;
+  $("#fMeta").style.color = couleur(f.matiere);
+  $("#fMemo").innerHTML = '<b>À RETENIR</b><ul>' + f.memo.map(x => '<li>'+x+'</li>').join("") + '</ul>';
+  const ex = $("#fExos"); ex.innerHTML = "";
+  f.exos.forEach((e, i) => {
+    const d = document.createElement("div"); d.className = "exo";
+    d.innerHTML = '<div class="lab"><span class="n">'+(i+1)+'.</span><span>'+e.c+'</span></div>' +
+      (e.items && e.items.length ? '<div class="items">'+e.items.join("\n")+'</div>' : "");
+    ex.appendChild(d);
+  });
+  $("#fDefi").innerHTML = f.defi ? '<div class="defi"><b>DÉFI</b><p>'+f.defi+'</p></div>' : "";
+  $("#fCorr").innerHTML = '<b>CORRIGÉ</b><ul>' + f.corrige.map(x => '<li>'+x+'</li>').join("") + '</ul>';
+  $("#fCorr").classList.remove("on");
+  $("#btnCorr").textContent = "Voir le corrigé";
+
+  const e = etat(f.id);
+  $("#faitBox").classList.toggle("on", !!e.fait);
+  $("#faitBox").textContent = e.fait ? "✓" : "";
+  $("#evalBox").classList.toggle("on", !!e.fait);
+  document.querySelectorAll(".eb").forEach(b => b.classList.toggle("sel", e.eval === b.dataset.e));
+  show("v-fiche");
+}
+
+$("#faitRow").onclick = () => {
+  if(!curFiche) return;
+  const id = curFiche.id;
+  st[id] = st[id] || {};
+  st[id].fait = !st[id].fait;
+  if(!st[id].fait) delete st[id].eval;
+  save();
+  $("#faitBox").classList.toggle("on", !!st[id].fait);
+  $("#faitBox").textContent = st[id].fait ? "✓" : "";
+  $("#evalBox").classList.toggle("on", !!st[id].fait);
+};
+document.querySelectorAll(".eb").forEach(b => {
+  b.onclick = () => {
+    if(!curFiche) return;
+    const id = curFiche.id;
+    st[id] = st[id] || {};
+    st[id].fait = true;
+    st[id].eval = b.dataset.e;
+    save();
+    $("#faitBox").classList.add("on");
+    $("#faitBox").textContent = "✓";
+    $("#evalBox").classList.add("on");
+    document.querySelectorAll(".eb").forEach(x => x.classList.toggle("sel", x === b));
+  };
+});
+$("#btnCorr").onclick = () => {
+  const c = $("#fCorr"); c.classList.toggle("on");
+  $("#btnCorr").textContent = c.classList.contains("on") ? "Cacher le corrigé" : "Voir le corrigé";
+};
+$("#btnNext").onclick = () => {
+  if(!curFiche) return;
+  const fs = FICHES.filter(f => f.niveau === curFiche.niveau);
+  const i = fs.findIndex(f => f.id === curFiche.id);
+  if(i >= 0 && i+1 < fs.length) openFiche(fs[i+1].id);
+  else openLevel(curFiche.niveau);
+};
+$("#backHome").onclick = () => { renderHome(); show("v-home"); };
+$("#backList").onclick = () => openLevel(curNiv);
+
+renderHome();
+</script>
+</body>
+</html>
