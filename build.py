@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 import json, sys, collections
 sys.path.insert(0, '/workspace/cahier')
-import fiches_cp, fiches_ce, fiches_cm, fiches_sciences
+import fiches_cp, fiches_ce, fiches_cm, fiches_sciences, fiches_plus1, fiches_plus2, fiches_plus3
 
-F = fiches_cp.F4 + fiches_ce.F1 + fiches_cm.F2 + fiches_sciences.F3
+F = fiches_cp.F4 + fiches_ce.F1 + fiches_cm.F2 + fiches_sciences.F3 + fiches_plus1.F5 + fiches_plus2.F6 + fiches_plus3.F7
 # ids uniques
 ordre = collections.Counter()
 for x in F:
